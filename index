@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P2P  Messenger</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- 连接面板 -->
+    <div id="connect-panel">
+      <h1>P2P  Messenger</h1>
+      <p class="subtitle">点对点传输 · 无需服务器存储</p>
+
+      <div class="section">
+        <h2>我的 ID</h2>
+        <div class="id-box">
+          <code id="my-id">生成中...</code>
+          <button id="copy-id-btn" title="复制">📋</button>
+        </div>
+        <p class="hint">把这个 ID 发给对方，让对方连接你</p>
+      </div>
+
+      <div class="section">
+        <h2>连接对方</h2>
+        <div class="input-row">
+          <input type="text" id="peer-id-input" placeholder="粘贴对方的 ID">
+          <button id="connect-btn">连接</button>
+        </div>
+      </div>
+
+      <div id="status-msg" class="status"></div>
+    </div>
+
+    <!-- 聊天界面 -->
+    <div id="chat-panel" class="hidden">
+      <div class="chat-header">
+        <span>已连接：<strong id="peer-label">对方</strong></span>
+        <button id="disconnect-btn">断开</button>
+      </div>
+
+      <div id="messages"></div>
+
+      <div class="chat-input-area">
+        <div class="file-buttons">
+          <button id="send-image-btn" title="发送图片">🖼️ 图片</button>
+          <button id="send-video-btn" title="发送视频">🎬 视频</button>
+          <input type="file" id="image-input" accept="image/*" hidden>
+          <input type="file" id="video-input" accept="video/*" hidden>
+        </div>
+        <div class="text-row">
+          <input type="text" id="message-input" placeholder="输入消息...">
+          <button id="send-btn">发送</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
