@@ -1,63 +1,87 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>P2P  Messenger</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>P2P Messenger</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1a73e8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MSNGR">
+  <link rel="apple-touch-icon" href="https://via.placeholder.com/192x192/1a73e8/ffffff?text=M">
+
+  <!-- Стили -->
   <link rel="stylesheet" href="style.css">
+
+  <!-- PeerJS -->
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
   <div id="app">
-    <!-- 连接面板 -->
+    <!-- Панель подключения -->
     <div id="connect-panel">
-      <h1>P2P  Messenger</h1>
-      <p class="subtitle">点对点传输 · 无需服务器存储</p>
+      <h1>P2P Messenger</h1>
+      <p class="subtitle">Прямая передача · Без хранения на сервере</p>
 
       <div class="section">
-        <h2>我的 ID</h2>
+        <h2>Мой ID</h2>
         <div class="id-box">
-          <code id="my-id">生成中...</code>
-          <button id="copy-id-btn" title="复制">📋</button>
+          <code id="my-id">Генерация...</code>
+          <button id="copy-id-btn" title="Копировать">📋</button>
         </div>
-        <p class="hint">把这个 ID 发给对方，让对方连接你</p>
+        <p class="hint">Отправьте этот ID собеседнику, чтобы он подключился к вам</p>
       </div>
 
       <div class="section">
-        <h2>连接对方</h2>
+        <h2>Подключиться к собеседнику</h2>
         <div class="input-row">
-          <input type="text" id="peer-id-input" placeholder="粘贴对方的 ID">
-          <button id="connect-btn">连接</button>
+          <input type="text" id="peer-id-input" placeholder="Вставьте ID собеседника">
+          <button id="connect-btn">Подключиться</button>
         </div>
       </div>
 
       <div id="status-msg" class="status"></div>
     </div>
 
-    <!-- 聊天界面 -->
+    <!-- Интерфейс чата -->
     <div id="chat-panel" class="hidden">
       <div class="chat-header">
-        <span>已连接：<strong id="peer-label">对方</strong></span>
-        <button id="disconnect-btn">断开</button>
+        <span>Подключено: <strong id="peer-label">собеседник</strong></span>
+        <button id="disconnect-btn">Отключиться</button>
       </div>
 
       <div id="messages"></div>
 
       <div class="chat-input-area">
         <div class="file-buttons">
-          <button id="send-image-btn" title="发送图片">🖼️ 图片</button>
-          <button id="send-video-btn" title="发送视频">🎬 视频</button>
+          <button id="send-image-btn" title="Отправить изображение">🖼️ Фото</button>
+          <button id="send-video-btn" title="Отправить видео">🎬 Видео</button>
           <input type="file" id="image-input" accept="image/*" hidden>
           <input type="file" id="video-input" accept="video/*" hidden>
         </div>
         <div class="text-row">
-          <input type="text" id="message-input" placeholder="输入消息...">
-          <button id="send-btn">发送</button>
+          <input type="text" id="message-input" placeholder="Введите сообщение...">
+          <button id="send-btn">Отправить</button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Логика приложения -->
   <script src="app.js"></script>
+
+  <!-- Регистрация Service Worker для офлайн-режима -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then((reg) => console.log('SW registered:', reg.scope))
+          .catch((err) => console.error('SW registration failed:', err));
+      });
+    }
+  </script>
 </body>
 </html>
