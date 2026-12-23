@@ -31,7 +31,7 @@ body {
   display: none !important;
 }
 
-/* 连接面板 */
+/* Панель подключения */
 #connect-panel {
   padding: 32px 24px;
   overflow-y: auto;
@@ -97,19 +97,26 @@ body {
 .input-row {
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .input-row input {
-  flex: 1;
+  flex: 1 1 180px;
+  min-width: 0;
   padding: 12px 16px;
   border: 1px solid #ddd;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 16px;
   outline: none;
 }
 
 .input-row input:focus {
   border-color: #1a73e8;
+}
+
+.input-row button {
+  flex: 0 0 auto;
+  padding: 12px 16px;
 }
 
 button {
@@ -148,7 +155,7 @@ button:disabled {
   color: #188038;
 }
 
-/* 聊天面板 */
+/* Панель чата */
 #chat-panel {
   display: flex;
   flex-direction: column;
@@ -220,7 +227,7 @@ button:disabled {
   margin-top: 4px;
 }
 
-/* 输入区 */
+/* Зона ввода */
 .chat-input-area {
   border-top: 1px solid #eee;
   padding: 12px 16px;
@@ -247,14 +254,16 @@ button:disabled {
 .text-row {
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .text-row input {
-  flex: 1;
+  flex: 1 1 180px;
+  min-width: 0;
   padding: 12px 16px;
   border: 1px solid #ddd;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 16px;
   outline: none;
 }
 
@@ -262,10 +271,50 @@ button:disabled {
   border-color: #1a73e8;
 }
 
-/* 进度提示 */
+/* Индикатор прогресса */
 .transfer-status {
   font-size: 12px;
   color: #666;
   padding: 4px 0;
   text-align: center;
+}
+
+/* Адаптация под мобильные */
+@media (max-width: 480px) {
+  body {
+    padding: 8px;
+    align-items: stretch;
+  }
+
+  #app {
+    height: calc(100vh - 16px);
+    max-height: none;
+    border-radius: 12px;
+  }
+
+  #connect-panel {
+    padding: 20px 16px;
+  }
+
+  #connect-panel h1 {
+    font-size: 22px;
+  }
+
+  .id-box code {
+    font-size: 14px;
+  }
+
+  .chat-header {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .msg {
+    max-width: 90%;
+  }
+
+  .file-buttons button {
+    flex: 1;
+    text-align: center;
+  }
 }
